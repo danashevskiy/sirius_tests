@@ -33,6 +33,11 @@ class Component(ABC):
         with allure.step(f'Checking that {self.type_of} "{self.name}" is visible'):
             locator = self.get_locator(**kwargs)
             expect(locator).to_be_visible()
+            
+    def should_be_disabled(self, **kwargs) -> None:
+        with allure.step(f'Checking that {self.type_of} "{self.name}" is visible'):
+            locator = self.get_locator(**kwargs)
+            expect(locator).to_be_disabled()
 
     def should_have_text(self, text: str, **kwargs) -> None:
         with allure.step(f'Checking that {self.type_of} "{self.name}" has text "{text}"'):

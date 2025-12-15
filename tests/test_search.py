@@ -59,7 +59,7 @@ class TestRegistration:
                 "school": SCHOOL,
                 "class_number": CLASS_NUMBER,
                 "control_msg": WRONG_EMAIL_MSG,
-                "send_form": False
+                "send_form": False #флаг для проверки негативных сценариев
             }
         ],
         ids=["Полная регистрация тестового пользователя",
@@ -98,6 +98,8 @@ class TestRegistration:
         
         if test_user['send_form']:
             sirius_test_reg.reg_form.start_testing_button.click()
+        else:
+            sirius_test_reg.reg_form.start_testing_button.should_be_disabled()
         
         sirius_test_reg.reg_form.page_title.should_contain_text(test_user["control_msg"])
         
